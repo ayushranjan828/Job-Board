@@ -1,0 +1,130 @@
+:root {
+  --board-bg: #14202B;
+  --board-panel: #1B2B37;
+  --board-divider: #33454F;
+  --amber: #F2A93B;
+  --leaf: #4FD1A5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Live status dot */
+.live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--leaf);
+  box-shadow: 0 0 6px var(--leaf);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+/* Ticker */
+.ticker-track {
+  display: inline-flex;
+  padding-left: 100%;
+  animation: ticker 22s linear infinite;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+/* Job rows */
+.job-row {
+  display: grid;
+  grid-template-columns: 80px 2fr 1.4fr 1.2fr 110px 130px 100px;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.75rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: background-color 0.15s ease;
+}
+
+.job-row:hover {
+  background-color: rgba(242, 169, 59, 0.06);
+}
+
+@media (max-width: 639px) {
+  .job-row {
+    grid-template-columns: 1fr;
+    row-gap: 0.35rem;
+  }
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.5rem;
+  border-radius: 2px;
+  width: fit-content;
+}
+
+.status-open {
+  color: var(--leaf);
+  background: rgba(79, 209, 165, 0.12);
+}
+
+.status-closing {
+  color: var(--amber);
+  background: rgba(242, 169, 59, 0.12);
+}
+
+.status-filled {
+  color: #8A97A0;
+  background: rgba(138, 151, 160, 0.12);
+}
+
+/* Split-flap flip-in effect, applied when rows are (re)rendered */
+@keyframes flip-in {
+  0% {
+    transform: perspective(400px) rotateX(-90deg);
+    opacity: 0;
+  }
+  60% {
+    transform: perspective(400px) rotateX(10deg);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(400px) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+.flip-in {
+  transform-origin: top center;
+  animation: flip-in 0.35s ease-out both;
+}
+
+/* Detail panel tag chips */
+.tag-chip {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--board-divider);
+  border-radius: 2px;
+  color: #C9D3D8;
+  margin: 0 0.35rem 0.35rem 0;
+}
+
+::selection {
+  background: var(--amber);
+  color: #14202B;
+}
